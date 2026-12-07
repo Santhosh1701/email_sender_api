@@ -31,7 +31,7 @@ func LoadConfig() *Config {
 	}
 
 	return &Config{
-		AppPort:      getEnv("APP_PORT", "8080"),
+		AppPort: getEnv("PORT", getEnv("APP_PORT", "8080")),
 		SMTPHost:     getEnv("SMTP_HOST", "smtp.gmail.com"),
 		SMTPPort:     smtpPort,
 		SMTPEmail:    getEnv("SMTP_EMAIL", ""),
