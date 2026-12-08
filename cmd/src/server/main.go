@@ -26,13 +26,7 @@ func main() {
 	}
 
 	// 2. Initialize SMTP service.
-	// smtpService := service.NewSMTPService(
-	// 	cfg.SMTPHost,
-	// 	cfg.SMTPPort,
-	// 	cfg.SMTPEmail,
-	// 	cfg.SMTPPassword,
-	// )
-
+	
 	smtpService := service.NewSMTPService(
 		cfg.SMTPHost,
 		cfg.SMTPPort,
