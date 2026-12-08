@@ -15,6 +15,8 @@ type Config struct {
 	SMTPEmail    string
 	SMTPPassword string
 	APIKey       string
+	EmailFrom       string
+	EmailTo       string
 }
 
 func LoadConfig() *Config {
@@ -37,6 +39,8 @@ func LoadConfig() *Config {
 		SMTPEmail:    getEnv("SMTP_EMAIL", ""),
 		SMTPPassword: getEnv("SMTP_PASSWORD", ""),
 		APIKey:       getEnv("API_KEY", ""),
+		EmailFrom:       getEnv("EMAIL_FROM", ""),
+		EmailTo:       getEnv("EMAIL_TO", ""),
 	}
 }
 

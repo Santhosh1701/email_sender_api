@@ -1,3 +1,4 @@
+
 package service
 
 import (
@@ -10,23 +11,29 @@ import (
 )
 
 type SMTPService struct {
-	host     string
-	port     int
-	email    string
-	password string
+	host        string
+	port        int
+	username    string
+	password    string
+	fromEmail   string
+	toEmail     string
 }
 
 func NewSMTPService(
 	host string,
 	port int,
-	email string,
+	username string,
 	password string,
+	fromEmail string,
+	toEmail string,
 ) *SMTPService {
 	return &SMTPService{
-		host:     host,
-		port:     port,
-		email:    email,
-		password: password,
+		host:      host,
+		port:      port,
+		username:  username,
+		password:  password,
+		fromEmail: fromEmail,
+		toEmail:   toEmail,
 	}
 }
 
@@ -39,34 +46,34 @@ func (s *SMTPService) SendEmail(
 ) error {
 
 	recipient, err := mail.ParseAddress(replyto)
-
 	if err != nil {
-		return fmt.Errorf("invalid recipient email")
+		return fmt.Errorf("invalid reply-to email")
 	}
 
 	if strings.ContainsAny(subject, "\r\n") {
 		return fmt.Errorf("invalid email subject")
 	}
 
-	if strings.ContainsAny(s.email, "\r\n") {
+	from, err := mail.ParseAddress(s.fromEmail)
+	if err != nil {
 		return fmt.Errorf("invalid sender email")
 	}
 
-	from := mail.Address{
-		Name:    name,
-		Address: s.email,
+	to, err := mail.ParseAddress(s.toEmail)
+	if err != nil {
+		return fmt.Errorf("invalid receiving email")
 	}
 
-	contentType := "text/plain; charset=UTF-8"
+	from.Name = name
 
+	contentType := "text/plain; charset=UTF-8"
 	if isHTML {
 		contentType = "text/html; charset=UTF-8"
 	}
 
-	// Prepare email headers.
 	headers := []string{
 		"From: " + from.String(),
-		"To: " + s.email,
+		"To: " + to.String(),
 		"Reply-To: " + recipient.String(),
 		"Subject: " + mime.QEncoding.Encode("UTF-8", subject),
 		"MIME-Version: 1.0",
@@ -77,26 +84,25 @@ func (s *SMTPService) SendEmail(
 	message := strings.Join(headers, "\r\n") +
 		"\r\n\r\n" + body
 
-	// SMTP server address.
 	smtpAddress := net.JoinHostPort(
 		s.host,
 		fmt.Sprintf("%d", s.port),
 	)
 
-	// Gmail authentication.
+	// Brevo SMTP authentication
 	auth := smtp.PlainAuth(
 		"",
-		s.email,
+		s.username,
 		s.password,
 		s.host,
 	)
 
-	// Send email through Gmail SMTP.
+	// Send email
 	err = smtp.SendMail(
 		smtpAddress,
 		auth,
-		s.email,
-		[]string{s.email},
+		from.Address,
+		[]string{to.Address},
 		[]byte(message),
 	)
 

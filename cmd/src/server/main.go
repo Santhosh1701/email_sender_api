@@ -3,9 +3,9 @@ package main
 import (
 	"log"
 
-	"email_sender_api/internal/middleware"
 	"email_sender_api/internal/config"
 	"email_sender_api/internal/controller"
+	"email_sender_api/internal/middleware"
 	"email_sender_api/internal/routes"
 	"email_sender_api/internal/service"
 
@@ -26,11 +26,20 @@ func main() {
 	}
 
 	// 2. Initialize SMTP service.
+	// smtpService := service.NewSMTPService(
+	// 	cfg.SMTPHost,
+	// 	cfg.SMTPPort,
+	// 	cfg.SMTPEmail,
+	// 	cfg.SMTPPassword,
+	// )
+
 	smtpService := service.NewSMTPService(
 		cfg.SMTPHost,
 		cfg.SMTPPort,
 		cfg.SMTPEmail,
 		cfg.SMTPPassword,
+		cfg.EmailFrom,
+		cfg.EmailTo,
 	)
 
 	// 3. Initialize email service.
