@@ -17,6 +17,7 @@ type Config struct {
 	APIKey       string
 	EmailFrom       string
 	EmailTo       string
+	FrontendURL string
 }
 
 func LoadConfig() *Config {
@@ -41,6 +42,7 @@ func LoadConfig() *Config {
 		APIKey:       getEnv("API_KEY", ""),
 		EmailFrom:       getEnv("EMAIL_FROM", ""),
 		EmailTo:       getEnv("EMAIL_TO", ""),
+		FrontendURL: getEnv("FRONTEND_URL", "http://localhost:8080"),
 	}
 }
 

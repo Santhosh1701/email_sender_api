@@ -26,7 +26,7 @@ func main() {
 	}
 
 	// 2. Initialize SMTP service.
-	
+
 	smtpService := service.NewSMTPService(
 		cfg.SMTPHost,
 		cfg.SMTPPort,
@@ -49,7 +49,7 @@ func main() {
 	// 5. Create Gin router.
 	router := gin.Default()
 
-	router.Use(middleware.CORSMiddleware())
+	router.Use(middleware.CORSMiddleware(cfg))
 
 	// 6. Register API routes.
 	routes.SetupRoutes(
